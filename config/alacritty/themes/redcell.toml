@@ -1,0 +1,54 @@
+# REDCELL — Matched to RTFM ServiceNow app UI
+# Blacker background, high contrast, red-dominant accents
+
+[colors.primary]
+background = "#0a0e1a"
+foreground = "#c9d1d9"
+
+[colors.cursor]
+text = "#0a0e1a"
+cursor = "#e53e3e"
+
+[colors.vi_mode_cursor]
+text = "#0a0e1a"
+cursor = "#22c55e"
+
+[colors.search.matches]
+foreground = "#0a0e1a"
+background = "#e53e3e"
+
+[colors.search.focused_match]
+foreground = "#0a0e1a"
+background = "#f59e0b"
+
+[colors.hints.start]
+foreground = "#0a0e1a"
+background = "#f59e0b"
+
+[colors.hints.end]
+foreground = "#0a0e1a"
+background = "#3b82f6"
+
+[colors.selection]
+text = "#c9d1d9"
+background = "#1c2333"
+
+[colors.normal]
+black   = "#0a0e1a"
+red     = "#e53e3e"
+green   = "#22c55e"
+yellow  = "#f59e0b"
+blue    = "#3b82f6"
+magenta = "#a855f7"
+cyan    = "#06b6d4"
+white   = "#c9d1d9"
+
+[colors.bright]
+black   = "#1c2333"
+red     = "#f87171"
+green   = "#4ade80"
+yellow  = "#fbbf24"
+blue    = "#60a5fa"
+magenta = "#c084fc"
+cyan    = "#22d3ee"
+white   = "#f0f4f8"

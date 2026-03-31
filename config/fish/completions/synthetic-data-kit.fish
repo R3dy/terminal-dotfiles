@@ -1,0 +1,1 @@
+complete --command synthetic-data-kit --no-files --arguments "(env _SYNTHETIC_DATA_KIT_COMPLETE=complete_fish _TYPER_COMPLETE_FISH_ACTION=get-args _TYPER_COMPLETE_ARGS=(commandline -cp) synthetic-data-kit)" --condition "env _SYNTHETIC_DATA_KIT_COMPLETE=complete_fish _TYPER_COMPLETE_FISH_ACTION=is-args _TYPER_COMPLETE_ARGS=(commandline -cp) synthetic-data-kit"

@@ -1,0 +1,66 @@
+general.import = [
+  "themes/redcell.toml"
+]
+
+[env]
+TERM = "xterm-256color"
+
+[terminal.shell]
+program = "/usr/bin/env"
+args = ["fish", "-l"]
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
+
+[font]
+size = 15
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[window]
+opacity = 0.95
+blur = true
+dynamic_title = true
+option_as_alt = "Both"
+decorations = "Buttonless"
+startup_mode = "Maximized"
+
+[window.dimensions]
+columns = 200
+lines = 55
+
+[window.class]
+general = "Alacritty"
+instance = "Alacritty"
+
+[window.padding]
+x = 12
+y = 8
+
+[cursor]
+style = { shape = "Block", blinking = "On" }
+blink_interval = 500
+unfocused_hollow = true
+
+[mouse]
+hide_when_typing = true
+
+[[keyboard.bindings]]
+key = "N"
+mods = "Command"
+action = "CreateNewWindow"

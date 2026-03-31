@@ -1,0 +1,10 @@
+# Copy this file to `local.fish` for machine-specific additions that should not
+# be committed to the repo.
+#
+# Examples:
+#
+# if test -f "$HOME/.work/fish/private.fish"
+#     source "$HOME/.work/fish/private.fish"
+# end
+#
+# alias tsh="$HOME/Downloads/tsh-darwin-arm64"

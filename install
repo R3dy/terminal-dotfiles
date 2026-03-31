@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck source=scripts/lib.sh
+source "$REPO_ROOT/scripts/lib.sh"
+
+SKIP_PACKAGES=0
+SKIP_FONT=0
+SKIP_NVIM_SYNC=0
+
+while (($#)); do
+  case "$1" in
+    --skip-packages)
+      SKIP_PACKAGES=1
+      ;;
+    --skip-font)
+      SKIP_FONT=1
+      ;;
+    --skip-nvim-sync)
+      SKIP_NVIM_SYNC=1
+      ;;
+    -h|--help)
+      cat <<'EOF'
+Usage: ./install [options]
+
+Options:
+  --skip-packages   Skip package-manager installs
+  --skip-font       Skip Nerd Font installation
+  --skip-nvim-sync  Skip Neovim plugin bootstrap
+  -h, --help        Show this help
+EOF
+      exit 0
+      ;;
+    *)
+      die "Unknown option: $1"
+      ;;
+  esac
+  shift
+done
+
+OS="$(detect_os)"
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+BACKUP_DIR="$XDG_DATA_HOME/terminal-dotfiles/backups/$(timestamp)"
+
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$BACKUP_DIR"
+
+info "Installing terminal stack for $OS"
+info "Backups will be stored in $BACKUP_DIR"
+
+if (( ! SKIP_PACKAGES )); then
+  install_dependencies "$OS"
+  refresh_common_paths
+  configure_npm_prefix
+  install_global_node_tools
+else
+  warn "Skipping package installation"
+fi
+
+if (( ! SKIP_FONT )); then
+  install_jetbrains_mono_nerd_font "$OS"
+else
+  warn "Skipping font installation"
+fi
+
+install_vendored_omf "$REPO_ROOT/vendor/omf" "$XDG_DATA_HOME/omf" "$BACKUP_DIR"
+
+install_fish_config "$REPO_ROOT" "$XDG_CONFIG_HOME" "$BACKUP_DIR"
+ensure_symlink "$REPO_ROOT/config/omf" "$XDG_CONFIG_HOME/omf" "$BACKUP_DIR"
+ensure_symlink "$REPO_ROOT/config/tmux" "$XDG_CONFIG_HOME/tmux" "$BACKUP_DIR"
+ensure_symlink "$REPO_ROOT/config/nvim" "$XDG_CONFIG_HOME/nvim" "$BACKUP_DIR"
+ensure_symlink "$REPO_ROOT/config/fastfetch" "$XDG_CONFIG_HOME/fastfetch" "$BACKUP_DIR"
+ensure_symlink "$REPO_ROOT/config/starship.toml" "$XDG_CONFIG_HOME/starship.toml" "$BACKUP_DIR"
+
+install_alacritty_config "$REPO_ROOT" "$OS" "$XDG_CONFIG_HOME" "$BACKUP_DIR"
+ensure_symlink "$XDG_CONFIG_HOME/tmux/tmux.conf" "$HOME/.tmux.conf" "$BACKUP_DIR"
+
+apply_fish_universal_vars
+
+if (( ! SKIP_NVIM_SYNC )); then
+  bootstrap_nvim
+else
+  warn "Skipping Neovim bootstrap"
+fi
+
+warn "Login shell is not changed automatically. Alacritty launches fish directly."
+info "Install complete"
+info "Run $REPO_ROOT/scripts/smoke-test.sh to verify the setup"

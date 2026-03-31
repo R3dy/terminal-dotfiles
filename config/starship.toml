@@ -1,0 +1,91 @@
+# ▰▰▰ JARVIS TERMINAL INTERFACE ▰▰▰
+
+format = """
+[░▒▓](#e53e3e)[ 󰀄 ](#0a0e1a bold bg:#e53e3e)[](bg:#1c2333 fg:#e53e3e)[ $directory](bold #c9d1d9 bg:#1c2333)[](fg:#1c2333 bg:#111827)$git_branch$git_status[](fg:#111827)$fill$cmd_duration$time
+[  ╰─](bold #e53e3e)$character"""
+
+[fill]
+symbol = " "
+
+[directory]
+style = "bold #c9d1d9 bg:#1c2333"
+truncation_length = 3
+truncation_symbol = "…/"
+format = "[$path ]($style)"
+
+[git_branch]
+symbol = "  "
+style = "bold #60a5fa bg:#111827"
+format = "[$symbol$branch(:$remote_branch) ]($style)"
+
+[git_status]
+style = "bold #f87171 bg:#111827"
+format = '([$all_status$ahead_behind ]($style))'
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+conflicted = " ${count}"
+untracked = " ${count}"
+stashed = " ${count}"
+modified = " ${count}"
+staged = " ${count}"
+deleted = " ${count}"
+
+[character]
+success_symbol = "[▶](bold #e53e3e)"
+error_symbol = "[▶](bold #64748b)"
+vimcmd_symbol = "[◀](bold #22c55e)"
+
+[cmd_duration]
+min_time = 500
+style = "bold #f59e0b"
+format = "[ 󱎫 $duration]($style) "
+
+[time]
+disabled = false
+style = "bold #3b82f6"
+format = "[  $time ]($style)"
+time_format = "%H:%M:%S"
+
+[python]
+symbol = "󰌠 "
+style = "bold #f59e0b bg:#111827"
+format = '[  $symbol$version(\($virtualenv\)) ]($style)'
+
+[nodejs]
+symbol = " "
+style = "bold #22c55e bg:#111827"
+format = '[$symbol$version ]($style)'
+
+[golang]
+symbol = " "
+style = "bold #06b6d4 bg:#111827"
+format = '[$symbol$version ]($style)'
+
+[rust]
+symbol = " "
+style = "bold #e53e3e bg:#111827"
+format = '[$symbol$version ]($style)'
+
+[docker_context]
+symbol = " "
+style = "bold #3b82f6 bg:#111827"
+format = '[$symbol$context ]($style)'
+
+[kubernetes]
+disabled = false
+symbol = "󱃾 "
+style = "bold #a855f7 bg:#111827"
+format = '[$symbol$context(\($namespace\)) ]($style)'
+
+[os]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
+[git_metrics]
+disabled = true
